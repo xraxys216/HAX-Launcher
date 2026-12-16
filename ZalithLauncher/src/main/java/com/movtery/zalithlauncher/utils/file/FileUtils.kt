@@ -172,12 +172,18 @@ fun findAllUnsafeUnicodeChars(name: String?): List<String> {
  */
 @Throws(IOException::class)
 fun File.ensureDirectory(): File {
-    if (isFile) throw IOException("Target directory is a file, path = $this")
+    // Multiple component installers may create the same parent directory concurrently.
+    // mkdirs() returns false when another thread wins that race, even if the directory
+    // now exists and is usable. Re-check the final state before reporting a failure.
     if (exists()) {
-        if (!canWrite()) throw IOException("Target directory is not writable, path = $this")
+        if (!isDirectory) throw IOException("Target directory is a file, path = $this")
     } else {
-        if (!mkdirs()) throw IOException("Unable to create target directory, path = $this")
+        mkdirs()
+        if (!isDirectory) {
+            throw IOException("Unable to create target directory, path = $this")
+        }
     }
+    if (!canWrite()) throw IOException("Target directory is not writable, path = $this")
     return this
 }
 
