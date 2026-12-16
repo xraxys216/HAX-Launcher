@@ -214,6 +214,15 @@ fun MainScreen(
                 },
             )
 
+            Text(
+                text = stringResource(R.string.unofficial_modified_version),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = 12.dp, vertical = 2.dp),
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.labelSmall
+            )
+
             Box(
                 modifier = Modifier
                     .fillMaxWidth()

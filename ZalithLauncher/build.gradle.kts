@@ -233,7 +233,8 @@ android {
     }
 
     defaultConfig {
-        applicationId = zalithPackageName
+        // Separate application identity so HAX installs alongside upstream builds.
+        applicationId = "com.xraxys.haxlauncher"
         applicationIdSuffix = ".v2"
         minSdk = 26
         targetSdk = 34

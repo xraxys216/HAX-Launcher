@@ -1,3 +1,7 @@
+# HAX Launcher (Unofficial Modified Version)
+
+HAX Launcher is an unofficial community modification of ZalithLauncher2. It retains the upstream project's GPL-3.0 license and copyright notices. This fork is not affiliated with or endorsed by the upstream maintainers.
+
 # Zalith Launcher 2
 ![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
 [![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)

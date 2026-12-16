@@ -340,6 +340,15 @@ abstract class Launcher(
         // Overridden by us to specify the exact number of cores that the android system has
         args.purgeArg("-XX:ActiveProcessorCount")
 
+        // Default GC tuning to reduce stutter; skipped when a collector is already chosen
+        val hasCustomGc = args.any { it.startsWith("-XX:+Use") && it.endsWith("GC") }
+        if (!hasCustomGc) {
+            args.add("-XX:+UseG1GC")
+            if (args.none { it.startsWith("-XX:MaxGCPauseMillis") }) args.add("-XX:MaxGCPauseMillis=50")
+            args.add("-XX:+ParallelRefProcEnabled")
+            args.add("-XX:+DisableExplicitGC")
+        }
+
         //Add automatically generated args
         val ramAllocationString = ramAllocation.toString()
         args.add("-Xms${ramAllocationString}M")

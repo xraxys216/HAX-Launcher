@@ -1,3 +1,7 @@
+# HAX Launcher（非官方修改版）
+
+HAX Launcher 是基于 ZalithLauncher2 的非官方社区修改版本，保留上游项目的 GPL-3.0 许可与版权声明。本项目与上游维护者无隶属或背书关系。
+
 # Zalith Launcher 2
 ![Downloads](https://img.shields.io/github/downloads/ZalithLauncher/ZalithLauncher2/total)
 [![Sponsor](https://img.shields.io/badge/sponsor-30363D?logo=GitHub-Sponsors)](https://afdian.com/a/MovTery)

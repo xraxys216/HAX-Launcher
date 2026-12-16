@@ -20,6 +20,8 @@
      applies to every translated strings.xml, not only this source file.
 -->
 <resources>
+    <!-- Persistent banner identifying this build as an unofficial community modification -->
+    <string name="unofficial_modified_version">HAX Launcher • Unofficial Modified Version</string>
     <string name="generic_cancel">Cancel</string>
     <string name="generic_confirm">Confirm</string>
     <string name="generic_error">Error</string>
