@@ -41,6 +41,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.CardDefaults
@@ -176,8 +177,10 @@ fun MainScreen(
         ) {
             TopBar(
                 modifier = Modifier
+                    .widthIn(max = 1440.dp)
                     .fillMaxWidth()
-                    .height(40.dp),
+                    .height(40.dp)
+                    .align(Alignment.CenterHorizontally),
                 mainScreenKey = mainScreenKey,
                 inLauncherScreen = inLauncherScreen,
                 taskRunning = taskRunning,
@@ -217,7 +220,9 @@ fun MainScreen(
             Text(
                 text = stringResource(R.string.unofficial_modified_version),
                 modifier = Modifier
+                    .widthIn(max = 1440.dp)
                     .fillMaxWidth()
+                    .align(Alignment.CenterHorizontally)
                     .padding(horizontal = 12.dp, vertical = 2.dp),
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 style = MaterialTheme.typography.labelSmall
@@ -225,8 +230,10 @@ fun MainScreen(
 
             Box(
                 modifier = Modifier
+                    .widthIn(max = 1440.dp)
                     .fillMaxWidth()
                     .weight(1f)
+                    .align(Alignment.CenterHorizontally)
             ) {
                 NavStateHost(rootKey = screenBackStackModel.mainScreen) {
                     NavigationUI(

@@ -127,7 +127,7 @@ fun WelcomeScreen(
             when (screenType) {
                 ScreenType.Watch -> {
                     // 手表等方形或略宽的极小屏布局
-                    WatchWelcomeScreen(
+                    CompactWelcomeScreen(
                         isVisible = isVisible,
                         started = started,
                         onStart = onStart,
@@ -154,32 +154,10 @@ fun WelcomeScreen(
                     )
                 }
                 ScreenType.Phone -> {
-                    // 手机横板布局
-                    val availableWidth = minOf(maxWidth, 1280.dp) - 60.dp
-                    val terminalWidth = availableWidth * (1.35f / 2.35f) - 20.dp
-
-                    Row(
-                        modifier = Modifier
-                            .widthIn(max = 1280.dp)
-                            .fillMaxSize()
-                            .padding(all = 20.dp),
-                        horizontalArrangement = Arrangement.spacedBy(20.dp)
-                    ) {
-                        // 终端卡片布局
-                        WelcomeTerminal(
+                    if (maxWidth < 520.dp || maxWidth < maxHeight) {
+                        // Portrait and compact phones use a scrollable single-column layout to avoid cramped cards.
+                        CompactWelcomeScreen(
                             isVisible = isVisible,
-                            modifier = Modifier
-                                .width(terminalWidth)
-                                .fillMaxHeight()
-                                .welcomeEntrance(isVisible = isVisible)
-                        )
-
-                        WelcomeInformation(
-                            modifier = Modifier
-                                .weight(1f)
-                                .fillMaxHeight()
-                                .welcomeEntrance(isVisible = isVisible, delayMillis = 300)
-                                .padding(vertical = 4.dp),
                             started = started,
                             onStart = onStart,
                             availableAgreement = availableAgreement,
@@ -187,7 +165,44 @@ fun WelcomeScreen(
                             agreementChecked = agreementChecked,
                             onAgreementCheckedChange = { agreementChecked = it },
                             onAgreementRequiredChange = { agreementRequired = it },
+                            modifier = Modifier.fillMaxSize()
                         )
+                    } else {
+                        // Landscape phones use a balanced two-pane layout.
+                        val availableWidth = (minOf(maxWidth, 1280.dp) - 40.dp).coerceAtLeast(0.dp)
+                        val terminalWidth = (availableWidth * (1.35f / 2.35f) - 12.dp)
+                            .coerceIn(180.dp, 520.dp)
+
+                        Row(
+                            modifier = Modifier
+                                .widthIn(max = 1280.dp)
+                                .fillMaxSize()
+                                .padding(all = 20.dp),
+                            horizontalArrangement = Arrangement.spacedBy(20.dp)
+                        ) {
+                            WelcomeTerminal(
+                                isVisible = isVisible,
+                                modifier = Modifier
+                                    .width(terminalWidth)
+                                    .fillMaxHeight()
+                                    .welcomeEntrance(isVisible = isVisible)
+                            )
+
+                            WelcomeInformation(
+                                modifier = Modifier
+                                    .weight(1f)
+                                    .fillMaxHeight()
+                                    .welcomeEntrance(isVisible = isVisible, delayMillis = 300)
+                                    .padding(vertical = 4.dp),
+                                started = started,
+                                onStart = onStart,
+                                availableAgreement = availableAgreement,
+                                agreementRequired = agreementRequired,
+                                agreementChecked = agreementChecked,
+                                onAgreementCheckedChange = { agreementChecked = it },
+                                onAgreementRequiredChange = { agreementRequired = it },
+                            )
+                        }
                     }
                 }
             }
@@ -406,7 +421,7 @@ private fun WelcomeTerminal(
 }
 
 @Composable
-private fun WatchWelcomeScreen(
+private fun CompactWelcomeScreen(
     isVisible: Boolean,
     started: Boolean,
     onStart: () -> Unit,

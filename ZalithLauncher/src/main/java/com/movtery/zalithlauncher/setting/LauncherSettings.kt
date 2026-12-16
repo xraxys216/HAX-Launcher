@@ -56,7 +56,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 启动器语言
      */
-    val launcherLanguage = enumSetting("launcherLanguage", AppLanguage.FOLLOW_SYSTEM)
+    val launcherLanguage = enumSetting("launcherLanguage", AppLanguage.ENGLISH)
 
     /**
      * 启动器部分屏幕全屏
@@ -66,7 +66,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 持续型节日彩蛋效果
      */
-    val launcherFestivalEffects = boolSetting("launcherFestivalEffects", true)
+    val launcherFestivalEffects = boolSetting("launcherFestivalEffects", false)
 
     /**
      * 启用页面切换动画
@@ -86,7 +86,7 @@ object LauncherSettings : SettingsRegistry() {
     /**
      * 启动器任务菜单是否展开
      */
-    val launcherTaskMenuExpanded = boolSetting("launcherTaskMenuExpanded", true)
+    val launcherTaskMenuExpanded = boolSetting("launcherTaskMenuExpanded", false)
 
     /**
      * 启动器背景元素不透明度

@@ -54,9 +54,11 @@ fun ScreenTypeLayout(
         propagateMinConstraints = propagateMinConstraints
     ) {
         val screenType = when {
-            maxWidth < 800.dp && maxHeight < 500.dp &&
+            // Reserve the compact layout for genuinely tiny square displays.
+            maxWidth < 280.dp && maxHeight < 400.dp &&
                     maxWidth / maxHeight in 0.75f..1.6f -> ScreenType.Watch
-            maxWidth >= 800.dp && maxHeight >= 500.dp -> ScreenType.Tablet
+            // Material window-size guidance: medium and expanded widths use tablet layouts.
+            maxWidth >= 600.dp -> ScreenType.Tablet
             else -> ScreenType.Phone
         }
         content(screenType)
