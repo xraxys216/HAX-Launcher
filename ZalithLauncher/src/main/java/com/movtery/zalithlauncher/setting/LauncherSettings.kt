@@ -35,7 +35,7 @@ object LauncherSettings : SettingsRegistry() {
      */
     val launcherColorTheme = enumSetting(
         "launcherColorTheme",
-        ColorThemeType.URBAN_ASH
+        ColorThemeType.GLACIER
     )
 
     /**

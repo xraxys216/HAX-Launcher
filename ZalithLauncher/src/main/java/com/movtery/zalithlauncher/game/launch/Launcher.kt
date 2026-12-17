@@ -347,6 +347,8 @@ abstract class Launcher(
             if (args.none { it.startsWith("-XX:MaxGCPauseMillis") }) args.add("-XX:MaxGCPauseMillis=50")
             args.add("-XX:+ParallelRefProcEnabled")
             args.add("-XX:+DisableExplicitGC")
+            args.add("-XX:+UseStringDeduplication")
+            args.add("-XX:+PerfDisableSharedMem")
         }
 
         //Add automatically generated args
